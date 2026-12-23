@@ -122,9 +122,8 @@ dialog[open]::backdrop{animation:fadein .4s ease}
 @keyframes pop{from{opacity:0;transform:scale(.94) translateY(14px)}}
 @keyframes fadein{from{opacity:0}}
 .hero h1{will-change:transform}
-.vgrid{display:flex;flex-wrap:wrap;gap:20px;--h:320px}
-.vgrid::after{content:"";flex:12 1 0}
-.vgrid .it{flex:var(--n) 1 calc(var(--h)*var(--n));aspect-ratio:var(--r);min-width:0}
+.vgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;--h:320px}
+.vgrid .it{flex:var(--n) 1 calc(var(--h)*var(--n));max-width:calc(var(--h)*var(--n)*1.6);aspect-ratio:var(--r);min-width:0}
 .vgrid .it .art{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
 .mb{display:none;border:1px solid var(--line);background:none;border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px;order:1}
 .tg{order:1}
@@ -159,7 +158,7 @@ section{padding:64px 0}
 
 <header class="hero" id="top"><div class="wrap">
 <h1><div class="hl"><span>Muhammed</span></div><div class="hl"><span>Nisham</span></div></h1>
-<div class="role"><span><b>Video editor, visual designer and photographer</b></span><span></span></div>
+<div class="role"><span><b>Video editor, visual designer and photographer</b></span><span>Media Creative Head, Dubai, UAE</span></div>
 <div class="tl" id="tl" aria-label="Timeline of my work. Select a clip to jump to that section.">
 <div class="ruler" id="ruler"></div>
 <div class="trk"><em>V2</em><div class="lane">
@@ -236,11 +235,13 @@ section{padding:64px 0}
 const WORK = {
   videos: [
     {title:"Video 1", tag:"Reel", src:"video/reel1.mp4", img:"img/reel1-cover.jpg", r:"9/16"},
-    {title:"Video 2", tag:"Video", src:"video/reel2.mp4", img:"img/reel2-cover.jpg", r:"16/9"},
-    {title:"Video 3", tag:"Video", src:"video/reel3.mp4", img:"img/reel3-cover.jpg", r:"16/9"},
+    {title:"Video 2", tag:"Reel", src:"video/reel2.mp4", img:"img/reel2-cover.jpg", r:"9/16"},
+    {title:"Video 3", tag:"Reel", src:"video/reel3.mp4", img:"img/reel3-cover.jpg", r:"9/16"},
     {title:"Video 4", tag:"Reel", src:"video/reel4.mp4", img:"img/reel4-cover.jpg", r:"9/16"},
-    {title:"Video 5", tag:"Reel", src:"video/reel5.mp4", img:"img/reel5-cover.jpg", r:"9/16"},
-    {title:"Video 6", tag:"Reel", src:"video/reel6.mp4", img:"img/reel6-cover.jpg", r:"9/16"}
+    {title:"Video 5", tag:"Video", src:"video/reel5.mp4", img:"img/reel5-cover.jpg", r:"16/9"},
+    {title:"Video 6", tag:"Video", src:"video/reel6.mp4", img:"img/reel6-cover.jpg", r:"16/9"},
+    {title:"Video 7", tag:"Reel", src:"video/reel7.mp4", img:"img/reel7-cover.jpg", r:"9/16"},
+    {title:"Video 8", tag:"Reel", src:"video/reel8.mp4", img:"img/reel8-cover.jpg", r:"9/16"}
   ],
   posters: [
     {title:"Poster 1", img:"img/poster1.jpg", r:"4/5"},
@@ -273,8 +274,7 @@ function card(it,i,kind){
   const rr=String(it.r).split("/"),nn=(rr[0]/rr[1]).toFixed(4);
   return `<button class="it" data-k="${kind}" data-i="${i}" style="--r:${it.r};--n:${nn}" aria-label="Open ${esc(it.title)}">${art}${play}<span class="cap"><span>${esc(it.title)}</span>${tag}</span></button>`;
 }
-const vr=i=>{const q=String(WORK.videos[i].r).split("/");return q[0]/q[1]<1?0:1};
-$("#vgrid").innerHTML=WORK.videos.map((_,i)=>i).sort((x,y)=>vr(x)-vr(y)||x-y).map(i=>card(WORK.videos[i],i,"v")).join("");
+$("#vgrid").innerHTML=WORK.videos.map((x,i)=>card(x,i,"v")).join("");
 $("#pgrid").innerHTML=WORK.posters.map((x,i)=>card(x,i,"p")).join("");
 $("#mas").innerHTML=WORK.photos.map((x,i)=>card(x,i,"f")).join("");
 /* lightbox */
